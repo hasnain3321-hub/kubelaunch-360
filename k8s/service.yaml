@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubelaunch-service
+  namespace: kubelaunch
+spec:
+  type: ClusterIP
+  selector:
+    app: kubelaunch-web
+  ports:
+    - port: 80
+      targetPort: 80

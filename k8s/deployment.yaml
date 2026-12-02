@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubelaunch-web
+  namespace: kubelaunch
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: kubelaunch-web
+  template:
+    metadata:
+      labels:
+        app: kubelaunch-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - name: website
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: website
+          configMap:
+            name: kubelaunch-web
